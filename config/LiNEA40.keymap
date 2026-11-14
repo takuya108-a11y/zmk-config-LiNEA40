@@ -265,7 +265,7 @@
         };
 
         nagitog {
-            bindings = <&tog 2>;
+            bindings = <&tog 1>;
             key-positions = <9 0>;
         };
 
