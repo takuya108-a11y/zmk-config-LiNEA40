@@ -73,7 +73,7 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
             <&zip_xy_to_scroll_mapper>;
     };
 };
@@ -291,10 +291,10 @@
 
         naginata {
             bindings = <
-&ng Q          &ng W         &ng E               &ng R   &ng T                                       &ng Y             &ng U  &ng I      &ng O             &ng P
-&ng A          &ng S         &ng D               &ng F   &ng G                                       &ng H             &ng J  &ng K      &ng L             &ng SEMI
-&ng Z          &ng X         &ng C               &ng V   &ng B                                       &ng N             &ng M  &ng COMMA  &ng DOT           &ng SLASH
-&mt LCTRL TAB  &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &trans  &lt 3 INT_MUHENKAN  &ng SPACE    &ng ENTER  &lt 4 INT_HENKAN         &trans     &kp LA(LC(DEL))   &kp DEL
+&ng Q          &ng W         &ng E               &ng R   &ng T                                       &ng Y             &ng U  &ng I      &ng O            &ng P
+&ng A          &ng S         &ng D               &ng F   &ng G                                       &ng H             &ng J  &ng K      &ng L            &ng SEMI
+&ng Z          &ng X         &ng C               &ng V   &ng B                                       &ng N             &ng M  &ng COMMA  &ng DOT          &ng SLASH
+&mt LCTRL TAB  &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &trans  &lt 3 INT_MUHENKAN  &ng SPACE    &ng ENTER  &lt 4 INT_HENKAN         &trans     &kp LA(LC(DEL))  &kp DEL
             >;
         };
 
@@ -331,10 +331,10 @@
 
         SCROLL {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans          &msc SCRL_UP    &trans           &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_RIGHT  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans          &trans          &trans           &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                  &trans          &trans           &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans          &kp LC(PAGE_UP)    &trans      &kp LC(P)
+&trans  &trans  &trans  &trans  &trans                    &trans  &kp LC(LS(F6))  &kp LC(PAGE_DOWN)  &kp LC(F6)  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans          &trans             &trans      &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                  &trans             &trans      &trans
             >;
         };
 
