@@ -73,7 +73,7 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
             <&zip_xy_to_scroll_mapper>;
     };
 };
@@ -312,7 +312,7 @@
 &kp F4     &kp F2          &kp UP_ARROW  &kp LC(NUMBER_1)  &kp LA(F11)                      &kp KP_SLASH        &kp KP_NUMBER_7  &kp KP_NUMBER_8    &kp KP_NUMBER_9  &kp KP_MINUS
 &kp RC(S)  &kp LEFT_ARROW  &kp DOWN      &kp RIGHT_ARROW   &trans                           &kp KP_MULTIPLY     &kp KP_NUMBER_4  &kp KP_NUMBER_5    &kp KP_NUMBER_6  &kp KP_PLUS
 &kp RC(Z)  &kp LC(X)       &kp LC(C)     &kp LC(V)         &kp LS(LC(V))                    &kp LS(UNDERSCORE)  &kp KP_NUMBER_1  &kp KP_NUMBER_2    &kp KP_NUMBER_3  &kp KP_NUMBER_0
-&trans     &trans          &trans        &trans            &trans         &trans    &trans  &trans                               &kp JP_UNDERSCORE  &kaijo           &kp QUESTION
+&kp LC(P)  &trans          &trans        &trans            &trans         &trans    &trans  &trans                               &kp JP_UNDERSCORE  &kaijo           &kp QUESTION
             >;
 
             sensor-bindings = <&inc_dec_kp DELETE BACKSPACE>;
@@ -331,10 +331,10 @@
 
         SCROLL {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans          &kp LC(PAGE_UP)    &trans      &kp LC(P)
-&trans  &trans  &trans  &trans  &trans                    &trans  &kp LC(LS(F6))  &kp LC(PAGE_DOWN)  &kp LC(F6)  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans          &trans             &trans      &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                  &trans             &trans      &trans
+&trans            &trans            &trans            &trans            &trans                    &trans  &kp LC(LS(TAB))  &kp LC(PAGE_UP)    &kp LC(TAB)  &trans
+&kp LC(NUMBER_1)  &kp LC(NUMBER_2)  &kp LC(NUMBER_3)  &kp LC(NUMBER_4)  &trans                    &trans  &kp LC(LS(F6))   &kp LC(PAGE_DOWN)  &kp LC(F6)   &trans
+&trans            &trans            &trans            &trans            &trans                    &trans  &trans           &trans             &trans       &trans
+&trans            &trans            &trans            &trans            &trans  &trans    &trans  &trans                   &trans             &trans       &trans
             >;
         };
 
