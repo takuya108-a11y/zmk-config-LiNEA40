@@ -73,7 +73,7 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
             <&zip_xy_to_scroll_mapper>;
     };
 };
@@ -282,8 +282,8 @@
             bindings = <
 &mt ESCAPE Q           &kp L         &kp U               &kp COMMA     &kp DOT                                         &kp F             &kp W  &kp R                &kp Y            &kp P
 &kp E                  &kp I         &kp A               &kp O         &kp MINUS                                       &kp K             &kp T  &kp N                &kp S            &lt 5 H
-&b_shift LEFT_SHIFT Z  &kp X         &kp C               &kp V         &xn                                             &kp G             &kp D  &kp M                &kp J            &b_shift RIGHT_SHIFT B
-&mt LCTRL TAB          &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &kp LEFT_ALT  &lt 4 INT_MUHENKAN  &lt 3 SPACE    &lt 3 ENTER  &lt 4 INT_HENKAN         &lt 6 JP_UNDERSCORE  &kp LA(LC(DEL))  &kp DEL
+&b_shift LEFT_SHIFT J  &kp X         &kp C               &kp V         &xn                                             &kp G             &kp D  &kp M                &kp Z            &b_shift RIGHT_SHIFT B
+&lt 5 TAB              &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &kp LEFT_ALT  &lt 4 INT_MUHENKAN  &lt 3 SPACE    &lt 3 ENTER  &lt 4 INT_HENKAN         &lt 6 JP_UNDERSCORE  &kp LA(LC(DEL))  &kp DEL
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
@@ -331,10 +331,10 @@
 
         SCROLL {
             bindings = <
-&trans            &trans            &trans            &trans            &trans                    &trans  &kp LC(LS(TAB))  &kp LC(PAGE_UP)    &kp LC(TAB)  &trans
-&kp LC(NUMBER_1)  &kp LC(NUMBER_2)  &kp LC(NUMBER_3)  &kp LC(NUMBER_4)  &trans                    &trans  &kp LC(LS(F6))   &kp LC(PAGE_DOWN)  &kp LC(F6)   &trans
-&trans            &trans            &trans            &trans            &trans                    &trans  &trans           &trans             &trans       &trans
-&trans            &trans            &trans            &trans            &trans  &trans    &trans  &trans                   &trans             &trans       &trans
+&trans          &trans        &kp LG(UP_ARROW)    &trans         &trans                           &trans  &kp LC(LS(TAB))  &kp LC(PAGE_UP)    &kp LC(TAB)  &kp LC(P)
+&kp LEFT_SHIFT  &kp LG(LEFT)  &kp LG(DOWN_ARROW)  &kp LG(RIGHT)  &trans                           &trans  &kp LC(LS(F6))   &kp LC(PAGE_DOWN)  &kp LC(F6)   &trans
+&kp LC(Z)       &kp LC(X)     &kp LC(C)           &kp LC(V)      &kp LC(LS(V))                    &trans  &trans           &trans             &trans       &trans
+&trans          &trans        &trans              &trans         &trans         &trans    &trans  &trans                   &trans             &trans       &trans
             >;
         };
 
