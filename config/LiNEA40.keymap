@@ -16,6 +16,8 @@
 #define SCROLL 5
 #define WIRELESS 6
 #define FUNCTION 7
+#define MODOKI   8   // ★追加：もどき接続モード（スイッチ用）
+#define KANCHOKU 9   // ★追加：ワンショット漢直レイヤー
 
 // OS設定を日本語キーボードのまま使用するための変換定義
 
@@ -165,6 +167,26 @@
             bindings = <&macro_param_1to1 &kp MACRO_PLACEHOLDER &exit_AML>;
             label = "KP_exit_AML";
         };
+        /* BT 0 (自宅PC直結)：もどきモードをオフにしてBASEへ */
+        bt0_pc: bt0_pc {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0>, <&tog_off 8>, <&to 0>;
+        };
+
+        /* BT 1 (会社PC直結)：もどきモードをオフにしてBASEへ */
+        bt1_work: bt1_work {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 1>, <&tog_off 8>, <&to 0>;
+        };
+
+        /* BT 2 (もどき接続)：もどきモード(Layer 8)をオンにしてBASEへ */
+        bt2_modoki: bt2_modoki {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 2>, <&to 0>, <&tog 8>;
+        };
     };
 
     behaviors {
@@ -268,6 +290,13 @@
             bindings = <&tog 1>;
             key-positions = <9 0>;
         };
+        /* もどき接続中(Layer 8がオン)の時だけ、左右センター(35と36)の同時長押しで漢直レイヤー(9)を起動 */
+        kanchoku_hold {
+            bindings = <&mo 9>;
+            key-positions = <35 36>;
+            layers = <8>;
+            timeout-ms = <80>;
+        };
 
         //naginata {
         //  bindings = <&tog 1>;
@@ -340,10 +369,10 @@
 
         WIRELESS {
             bindings = <
-&bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                         &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans        &trans        &trans        &trans        &trans                               &trans          &trans        &trans        &trans        &trans
-&trans        &trans        &trans        &trans        &trans                               &trans          &trans        &trans        &trans        &bt BT_CLR
-&trans        &trans        &trans        &trans        &trans        &trans    &bootloader  &studio_unlock                &trans        &trans        &bt BT_CLR_ALL
+&bt0_pc  &bt1_work  &bt2_modoki  &bt BT_SEL 3  &bt BT_SEL 4                         &bt0_pc         &bt1_work     &bt2_modoki  &bt BT_SEL 3  &bt BT_SEL 4
+&trans   &trans     &trans       &trans        &trans                               &trans          &trans        &trans       &trans        &trans
+&trans   &trans     &trans       &trans        &trans                               &trans          &trans        &trans       &trans        &bt BT_CLR
+&trans   &trans     &trans       &trans        &trans        &trans    &bootloader  &studio_unlock                &trans       &trans        &bt BT_CLR_ALL
             >;
 
             sensor-bindings = <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>;
@@ -359,5 +388,25 @@
 
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
         };
-    };
+
+        /* Layer 8: MODOKI（もどき接続スイッチ用。すべて透過） */
+        MODOKI {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &trans
+            >;
+        };
+
+        /* Layer 9: KANCHOKU（ワンショット漢直テスト用5文字：U=会, J=人, K=事, Q=気, H=方） */
+        KANCHOKU {
+            bindings = <
+&kp F16  &trans  &trans  &trans  &trans                    &trans   &kp F13  &trans   &trans  &trans
+&trans   &trans  &trans  &trans  &trans                    &kp F17  &kp F14  &kp F15  &trans  &trans
+&trans   &trans  &trans  &trans  &trans                    &trans   &trans   &trans   &trans  &trans
+&trans   &trans  &trans  &trans  &trans  &trans    &trans  &trans            &trans   &trans  &trans
+            >;
+        };
+    };    
 }; // ルートノードの閉じ
