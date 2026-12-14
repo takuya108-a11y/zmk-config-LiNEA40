@@ -295,9 +295,9 @@
         /* 案1：もどき接続中(Layer 8)の時だけ、F(13)とJ(16)の同時押しで次の1打だけ漢直(9) */
         kanchoku_oneshot {
             bindings = <&sl 9>;
-            key-positions = <13 16>;
+            key-positions = <10 19>;
             layers = <8>;
-            timeout-ms = <40>;
+            timeout-ms = <60>;
         };
     };
 
