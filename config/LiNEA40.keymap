@@ -367,10 +367,10 @@
 
         WIRELESS {
             bindings = <
-&bt0_pc  &bt1_work  &bt2_modoki  &bt BT_SEL 3  &bt BT_SEL 4                         &bt0_pc         &bt1_work     &bt2_modoki  &bt BT_SEL 3  &bt BT_SEL 4
-&trans   &trans     &trans       &trans        &trans                               &trans          &trans        &trans       &trans        &trans
-&trans   &trans     &trans       &trans        &trans                               &trans          &trans        &trans       &trans        &bt BT_CLR
-&trans   &trans     &trans       &trans        &trans        &trans    &bootloader  &studio_unlock                &trans       &trans        &bt BT_CLR_ALL
+&bt0_pc        &bt1_work     &bt2_modoki  &bt BT_SEL 3  &bt BT_SEL 4                         &bt0_pc         &bt1_work     &bt2_modoki  &bt BT_SEL 3  &bt BT_SEL 4
+&out OUT_USB   &out OUT_BLE  &trans       &trans        &trans                               &trans          &trans        &trans       &trans        &trans
+&trans         &trans        &trans       &trans        &trans                               &trans          &trans        &trans       &trans        &bt BT_CLR
+&trans         &trans        &trans       &trans        &trans        &trans    &bootloader  &studio_unlock                &trans       &trans        &bt BT_CLR_ALL
             >;
 
             sensor-bindings = <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>;
