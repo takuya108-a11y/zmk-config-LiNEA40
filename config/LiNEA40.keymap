@@ -16,8 +16,8 @@
 #define SCROLL 5
 #define WIRELESS 6
 #define FUNCTION 7
-#define MODOKI   8   // ★追加：もどき接続モード（スイッチ用）
-#define KANCHOKU 9   // ★追加：ワンショット漢直レイヤー
+#define MODOKI   8   // もどき接続モード（スイッチ用）
+#define KANCHOKU 9   // ワンショット漢直レイヤー
 
 // OS設定を日本語キーボードのまま使用するための変換定義
 
@@ -75,7 +75,7 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+            //スクロール方向を逆転
             <&zip_xy_to_scroll_mapper>;
     };
 };
@@ -167,6 +167,7 @@
             bindings = <&macro_param_1to1 &kp MACRO_PLACEHOLDER &exit_AML>;
             label = "KP_exit_AML";
         };
+
         /* BT 0 (自宅PC直結)：もどきモードをオフにしてBASEへ */
         bt0_pc: bt0_pc {
             compatible = "zmk,behavior-macro";
@@ -290,18 +291,14 @@
             bindings = <&tog 1>;
             key-positions = <9 0>;
         };
-        /* もどき接続中(Layer 8がオン)の時だけ、左右センター(35と36)の同時長押しで漢直レイヤー(9)を起動 */
-        kanchoku_hold {
-            bindings = <&mo 9>;
-            key-positions = <35 36>;
-            layers = <8>;
-            timeout-ms = <80>;
-        };
 
-        //naginata {
-        //  bindings = <&tog 1>;
-        //  key-positions = <0 9>;
-        //};
+        /* 案1：もどき接続中(Layer 8)の時だけ、F(13)とJ(16)の同時押しで次の1打だけ漢直(9) */
+        kanchoku_oneshot {
+            bindings = <&sl 9>;
+            key-positions = <13 16>;
+            layers = <8>;
+            timeout-ms = <40>;
+        };
     };
 
     keymap {
@@ -323,6 +320,7 @@
 &ng Q      &ng W         &ng E               &ng R   &ng T                                       &ng Y             &ng U  &ng I      &ng O            &ng P
 &ng A      &ng S         &ng D               &ng F   &ng G                                       &ng H             &ng J  &ng K      &ng L            &ng SEMI
 &ng Z      &ng X         &ng C               &ng V   &ng B                                       &ng N             &ng M  &ng COMMA  &ng DOT          &ng SLASH
+
 &lt 5 TAB  &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &trans  &lt 3 INT_MUHENKAN  &ng SPACE    &ng ENTER  &lt 4 INT_HENKAN         &trans     &kp LA(LC(DEL))  &kp DEL
             >;
         };
@@ -408,5 +406,6 @@
 &trans   &trans  &trans  &trans  &trans  &trans    &trans  &trans            &trans   &trans  &trans
             >;
         };
-    };    
+    };
 }; // ルートノードの閉じ
+
