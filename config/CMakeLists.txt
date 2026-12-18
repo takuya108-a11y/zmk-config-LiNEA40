@@ -1,0 +1,1 @@
+target_sources_ifdef(CONFIG_ZMK_SPLIT_ROLE_CENTRAL app PRIVATE src/kanten_gatt_status.c)
