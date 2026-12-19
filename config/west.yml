@@ -28,7 +28,7 @@ manifest:
       revision: v0.3-branch
     - name: prospector-zmk-module
       remote: prospector
-      revision: v2.0.0
+      revision: v1.0.0
       path: modules/prospector-zmk-module
   self:
     path: config
