@@ -18,10 +18,19 @@ static bool notify_enabled = false;
 static uint8_t periph_bat_cache = 0xFF;
 static uint8_t status_payload[5] = { 0xAA, 0, 100, 0xFF, 2 };
 
+static uint8_t get_active_layer_safe(void) {
+    for (int i = 9; i >= 0; i--) {
+        if (zmk_keymap_layer_active(i)) {
+            return (uint8_t)i;
+        }
+    }
+    return zmk_keymap_highest_layer_active();
+}
+
 static ssize_t read_status(struct bt_conn *conn, const struct bt_gatt_attr *attr,
                            void *buf, uint16_t len, uint16_t offset) {
     status_payload[0] = 0xAA;
-    status_payload[1] = zmk_keymap_highest_layer_active();
+    status_payload[1] = get_active_layer_safe();
     status_payload[2] = zmk_battery_state_of_charge();
     status_payload[3] = periph_bat_cache;
     status_payload[4] = zmk_ble_active_profile_index();
@@ -41,7 +50,7 @@ BT_GATT_SERVICE_DEFINE(kanten_status_svc,
 
 static void send_kanten_status_work_handler(struct k_work *work) {
     status_payload[0] = 0xAA;
-    status_payload[1] = zmk_keymap_highest_layer_active();
+    status_payload[1] = get_active_layer_safe();
     status_payload[2] = zmk_battery_state_of_charge();
     status_payload[3] = periph_bat_cache;
     status_payload[4] = zmk_ble_active_profile_index();
