@@ -36,8 +36,6 @@ BT_GATT_SERVICE_DEFINE(kanten_status_svc,
     BT_GATT_PRIMARY_SERVICE(&kanten_svc_uuid),
     BT_GATT_CHARACTERISTIC(&kanten_chr_uuid.uuid,
                            BT_GATT_CHRC_READ | BT_GATT_CHRC_NOTIFY,
-                           BT_GATT_PERM_READ_ENCRYPT,
-                           read_status, NULL, status_payload),
     BT_GATT_CCC(kanten_ccc_cfg_changed, BT_GATT_PERM_READ_ENCRYPT | BT_GATT_PERM_WRITE_ENCRYPT),
 );
 
