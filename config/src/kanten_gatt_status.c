@@ -65,3 +65,5 @@ ZMK_LISTENER(kanten_status_listener, kanten_event_listener);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_layer_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_battery_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_ble_active_profile_changed);
+
+/* カ
