@@ -20,7 +20,8 @@ static struct bt_uuid_128 kanten_svc_uuid = BT_UUID_INIT_128(BT_UUID_KANTEN_SVC_
 static struct bt_uuid_128 kanten_chr_uuid = BT_UUID_INIT_128(BT_UUID_KANTEN_CHR_VAL);
 
 static bool notify_enabled = false;
-static uint8_t status_payload[5] = { 0xAA, 0, 100, 100, 2 };
+static uint8_t periph_bat_cache = 0xFF;
+static uint8_t status_payload[5] = { 0xAA, 0, 100, 0xFF, 2 };
 
 static void kanten_ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value) {
     notify_enabled = (value == BT_GATT_CCC_NOTIFY);
@@ -44,12 +45,7 @@ static void send_kanten_status(void) {
     status_payload[0] = 0xAA;
     status_payload[1] = zmk_keymap_highest_layer_active();
     status_payload[2] = zmk_battery_state_of_charge();
-#if IS_ENABLED(CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING)
-    uint8_t periph_bat = 0xFF;
-    if (zmk_split_bt_peripheral_battery_level_get(0, &periph_bat) == 0) {
-        status_payload[3] = periph_bat;
-    }
-#endif
+    status_payload[3] = periph_bat_cache;
     status_payload[4] = zmk_ble_active_profile_index();
 
     if (notify_enabled) {
@@ -58,6 +54,10 @@ static void send_kanten_status(void) {
 }
 
 static int kanten_event_listener(const zmk_event_t *eh) {
+    const struct zmk_peripheral_battery_state_changed *pbat = as_zmk_peripheral_battery_state_changed(eh);
+    if (pbat != NULL) {
+        periph_bat_cache = pbat->state_of_charge;
+    }
     send_kanten_status();
     return ZMK_EV_EVENT_BUBBLE;
 }
@@ -65,5 +65,5 @@ static int kanten_event_listener(const zmk_event_t *eh) {
 ZMK_LISTENER(kanten_status_listener, kanten_event_listener);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_layer_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_battery_state_changed);
+ZMK_SUBSCRIPTION(kanten_status_listener, zmk_peripheral_battery_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_ble_active_profile_changed);
-
