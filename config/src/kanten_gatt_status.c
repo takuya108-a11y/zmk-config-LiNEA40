@@ -11,8 +11,6 @@
 #include <zmk/battery.h>
 #include <zmk/ble.h>
 
-#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
-
 #define BT_UUID_KANTEN_SVC BT_UUID_DECLARE_16(0xFFF0)
 #define BT_UUID_KANTEN_CHR BT_UUID_DECLARE_16(0xFFF1)
 
@@ -63,7 +61,4 @@ ZMK_LISTENER(kanten_status_listener, kanten_event_listener);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_layer_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_battery_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_peripheral_battery_state_changed);
-ZMK_SUBSCRIPTION(kanten_status_listener, zmk_ble_active_profile_index);
-
-#endif
-
+ZMK_SUBSCRIPTION(kanten_status_listener, zmk_ble_active_profile_changed);
