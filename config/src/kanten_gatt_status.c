@@ -11,13 +11,10 @@
 #include <zmk/battery.h>
 #include <zmk/ble.h>
 
-#define BT_UUID_KANTEN_SVC_VAL \
-    BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef0)
-#define BT_UUID_KANTEN_CHR_VAL \
-    BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef1)
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
 
-static struct bt_uuid_128 kanten_svc_uuid = BT_UUID_INIT_128(BT_UUID_KANTEN_SVC_VAL);
-static struct bt_uuid_128 kanten_chr_uuid = BT_UUID_INIT_128(BT_UUID_KANTEN_CHR_VAL);
+#define BT_UUID_KANTEN_SVC BT_UUID_DECLARE_16(0xFFF0)
+#define BT_UUID_KANTEN_CHR BT_UUID_DECLARE_16(0xFFF1)
 
 static bool notify_enabled = false;
 static uint8_t periph_bat_cache = 0xFF;
@@ -33,8 +30,8 @@ static ssize_t read_status(struct bt_conn *conn, const struct bt_gatt_attr *attr
 }
 
 BT_GATT_SERVICE_DEFINE(kanten_status_svc,
-    BT_GATT_PRIMARY_SERVICE(&kanten_svc_uuid),
-    BT_GATT_CHARACTERISTIC(&kanten_chr_uuid.uuid,
+    BT_GATT_PRIMARY_SERVICE(BT_UUID_KANTEN_SVC),
+    BT_GATT_CHARACTERISTIC(BT_UUID_KANTEN_CHR,
                            BT_GATT_CHRC_READ | BT_GATT_CHRC_NOTIFY,
                            BT_GATT_PERM_READ,
                            read_status, NULL, status_payload),
@@ -66,4 +63,7 @@ ZMK_LISTENER(kanten_status_listener, kanten_event_listener);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_layer_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_battery_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_peripheral_battery_state_changed);
-ZMK_SUBSCRIPTION(kanten_status_listener, zmk_ble_active_profile_changed);
+ZMK_SUBSCRIPTION(kanten_status_listener, zmk_ble_active_profile_index);
+
+#endif
+
