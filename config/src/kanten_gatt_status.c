@@ -20,6 +20,11 @@ static uint8_t status_payload[5] = { 0xAA, 0, 100, 0xFF, 2 };
 
 static ssize_t read_status(struct bt_conn *conn, const struct bt_gatt_attr *attr,
                            void *buf, uint16_t len, uint16_t offset) {
+    status_payload[0] = 0xAA;
+    status_payload[1] = zmk_keymap_highest_layer_active();
+    status_payload[2] = zmk_battery_state_of_charge();
+    status_payload[3] = periph_bat_cache;
+    status_payload[4] = zmk_ble_active_profile_index();
     return bt_gatt_attr_read(conn, attr, buf, len, offset, status_payload, sizeof(status_payload));
 }
 
@@ -34,7 +39,7 @@ BT_GATT_SERVICE_DEFINE(kanten_status_svc,
     BT_GATT_CCC(kanten_ccc_cfg_changed, BT_GATT_PERM_READ | BT_GATT_PERM_WRITE),
 );
 
-static void send_kanten_status(void) {
+static void send_kanten_status_work_handler(struct k_work *work) {
     status_payload[0] = 0xAA;
     status_payload[1] = zmk_keymap_highest_layer_active();
     status_payload[2] = zmk_battery_state_of_charge();
@@ -46,10 +51,12 @@ static void send_kanten_status(void) {
     }
 }
 
+K_WORK_DELAYABLE_DEFINE(kanten_status_work, send_kanten_status_work_handler);
+
 static void kanten_ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value) {
     notify_enabled = ((value & BT_GATT_CCC_NOTIFY) != 0);
     if (notify_enabled) {
-        send_kanten_status();
+        k_work_reschedule(&kanten_status_work, K_MSEC(10));
     }
 }
 
@@ -58,7 +65,7 @@ static int kanten_event_listener(const zmk_event_t *eh) {
     if (pbat != NULL) {
         periph_bat_cache = pbat->state_of_charge;
     }
-    send_kanten_status();
+    k_work_reschedule(&kanten_status_work, K_MSEC(10));
     return ZMK_EV_EVENT_BUBBLE;
 }
 
