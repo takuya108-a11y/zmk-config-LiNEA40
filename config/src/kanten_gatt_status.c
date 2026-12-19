@@ -11,7 +11,6 @@
 #include <zmk/battery.h>
 #include <zmk/ble.h>
 
-/* カンテン専用カスタムUUID: 12345678-1234-5678-1234-56789abcdef0 */
 #define BT_UUID_KANTEN_SVC_VAL \
     BT_UUID_128_ENCODE(0x12345678, 0x1234, 0x5678, 0x1234, 0x56789abcdef0)
 #define BT_UUID_KANTEN_CHR_VAL \
@@ -36,7 +35,9 @@ BT_GATT_SERVICE_DEFINE(kanten_status_svc,
     BT_GATT_PRIMARY_SERVICE(&kanten_svc_uuid),
     BT_GATT_CHARACTERISTIC(&kanten_chr_uuid.uuid,
                            BT_GATT_CHRC_READ | BT_GATT_CHRC_NOTIFY,
-    BT_GATT_CCC(kanten_ccc_cfg_changed, BT_GATT_PERM_READ_ENCRYPT | BT_GATT_PERM_WRITE_ENCRYPT),
+                           BT_GATT_PERM_READ,
+                           read_status, NULL, status_payload),
+    BT_GATT_CCC(kanten_ccc_cfg_changed, BT_GATT_PERM_READ | BT_GATT_PERM_WRITE),
 );
 
 static void send_kanten_status(void) {
@@ -66,4 +67,3 @@ ZMK_SUBSCRIPTION(kanten_status_listener, zmk_layer_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_battery_state_changed);
 ZMK_SUBSCRIPTION(kanten_status_listener, zmk_ble_active_profile_changed);
 
-/* カ
