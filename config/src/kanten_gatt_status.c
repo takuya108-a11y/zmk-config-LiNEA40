@@ -18,14 +18,12 @@ static bool notify_enabled = false;
 static uint8_t periph_bat_cache = 0xFF;
 static uint8_t status_payload[5] = { 0xAA, 0, 100, 0xFF, 2 };
 
-static void kanten_ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value) {
-    notify_enabled = (value == BT_GATT_CCC_NOTIFY);
-}
-
 static ssize_t read_status(struct bt_conn *conn, const struct bt_gatt_attr *attr,
                            void *buf, uint16_t len, uint16_t offset) {
     return bt_gatt_attr_read(conn, attr, buf, len, offset, status_payload, sizeof(status_payload));
 }
+
+static void kanten_ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value);
 
 BT_GATT_SERVICE_DEFINE(kanten_status_svc,
     BT_GATT_PRIMARY_SERVICE(BT_UUID_KANTEN_SVC),
@@ -44,7 +42,14 @@ static void send_kanten_status(void) {
     status_payload[4] = zmk_ble_active_profile_index();
 
     if (notify_enabled) {
-        bt_gatt_notify(NULL, &kanten_status_svc.attrs[1], status_payload, sizeof(status_payload));
+        bt_gatt_notify(NULL, &kanten_status_svc.attrs[2], status_payload, sizeof(status_payload));
+    }
+}
+
+static void kanten_ccc_cfg_changed(const struct bt_gatt_attr *attr, uint16_t value) {
+    notify_enabled = ((value & BT_GATT_CCC_NOTIFY) != 0);
+    if (notify_enabled) {
+        send_kanten_status();
     }
 }
 
