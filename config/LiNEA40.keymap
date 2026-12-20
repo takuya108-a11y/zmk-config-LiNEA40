@@ -339,10 +339,10 @@
 
         naginata {
             bindings = <
-&ng Q      &ng W         &ng E               &ng R   &ng T                                     &ng Y           &ng U  &ng I      &ng O     &ng P
-&ng A      &ng S         &ng D               &ng F   &ng G                                     &ng H           &ng J  &ng K      &ng L     &ng SEMI
-&ng Z      &ng X         &ng C               &ng V   &ng B                                     &ng N           &ng M  &ng COMMA  &ng DOT   &ng SLASH
-&lt 5 TAB  &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &trans  &lt_ng_off 3 0  &ng SPACE    &ng ENTER    &lt_ng_on 4 0          &trans     &mo 9     &kp DEL
+&ng Q      &ng W    &ng E               &ng R   &ng T                                     &ng Y           &ng U  &ng I      &ng O     &ng P
+&ng A      &ng S    &ng D               &ng F   &ng G                                     &ng H           &ng J  &ng K      &ng L     &ng SEMI
+&ng Z      &ng X    &ng C               &ng V   &ng B                                     &ng N           &ng M  &ng COMMA  &ng DOT   &ng SLASH
+&lt 5 TAB  &mo 9　  &mt LEFT_ALT GRAVE  &trans  &lt_ng_off 3 0  &ng SPACE    &ng ENTER    &lt_ng_on 4 0          &trans     &mo 9     &kp DEL
             >;
         };
 
