@@ -313,16 +313,17 @@
             key-positions = <9 0>;
         };
 
-        /* もどき接続中(Layer 8)の時だけ、同時押しで次の1打だけ漢直(9) */
+        /* 変換専用（&mo 9）へ移行したため無効化
         kanchoku_oneshot {
             bindings = <&sl 9>;
             key-positions = <10 19>;
             layers = <8>;
             timeout-ms = <60>;
         };
+        */
     };
 
-    keymap {
+        keymap {
         compatible = "zmk,keymap";
 
         default_layer {
@@ -338,10 +339,10 @@
 
         naginata {
             bindings = <
-&ng Q      &ng W         &ng E               &ng R   &ng T                                     &ng Y           &ng U  &ng I      &ng O      &ng P
-&ng A      &ng S         &ng D               &ng F   &ng G                                     &ng H           &ng J  &ng K      &ng L      &ng SEMI
-&ng Z      &ng X         &ng C               &ng V   &ng B                                     &ng N           &ng M  &ng COMMA  &ng DOT    &ng SLASH
-&lt 5 TAB  &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &trans  &lt_ng_off 3 0  &ng SPACE    &ng ENTER    &lt_ng_on 4 0          &trans     &mo 9      &kp DEL
+&ng Q      &ng W         &ng E               &ng R   &ng T                                     &ng Y           &ng U  &ng I      &ng O     &ng P
+&ng A      &ng S         &ng D               &ng F   &ng G                                     &ng H           &ng J  &ng K      &ng L     &ng SEMI
+&ng Z      &ng X         &ng C               &ng V   &ng B                                     &ng N           &ng M  &ng COMMA  &ng DOT   &ng SLASH
+&lt 5 TAB  &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &trans  &lt_ng_off 3 0  &ng SPACE    &ng ENTER    &lt_ng_on 4 0          &trans     &mo 9     &kp DEL
             >;
         };
 
@@ -417,13 +418,13 @@
             >;
         };
 
-        /* Layer 9: KANCHOKU（Kanten 30字ワンショット漢直連動） */
+        /* Layer 9: KANCHOKU（ブリッジ識別用 30種トリガー） */
         KANCHOKU {
             bindings = <
-&kp Q   &kp W   &kp E   &kp R   &kp T                     &kp Y   &kp U   &kp I      &kp O    &kp P
-&kp A   &kp S   &kp D   &kp F   &kp G                     &kp H   &kp J   &kp K      &kp L    &kp SEMI
-&kp Z   &kp X   &kp C   &kp V   &kp B                     &kp N   &kp M   &kp COMMA  &kp DOT  &kp SLASH
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans     &trans   &trans
+&kp LC(LA(LS(Q)))  &kp LC(LA(LS(W)))  &kp LC(LA(LS(E)))  &kp LC(LA(LS(R)))  &kp LC(LA(LS(T)))                      &kp LC(LA(LS(Y)))  &kp LC(LA(LS(U)))  &kp LC(LA(LS(I)))      &kp LC(LA(LS(O)))    &kp LC(LA(LS(P)))
+&kp LC(LA(LS(A)))  &kp LC(LA(LS(S)))  &kp LC(LA(LS(D)))  &kp LC(LA(LS(F)))  &kp LC(LA(LS(G)))                      &kp LC(LA(LS(H)))  &kp LC(LA(LS(J)))  &kp LC(LA(LS(K)))      &kp LC(LA(LS(L)))    &kp LC(LA(LS(SEMI)))
+&kp LC(LA(LS(Z)))  &kp LC(LA(LS(X)))  &kp LC(LA(LS(C)))  &kp LC(LA(LS(V)))  &kp LC(LA(LS(B)))                      &kp LC(LA(LS(N)))  &kp LC(LA(LS(M)))  &kp LC(LA(LS(COMMA)))  &kp LC(LA(LS(DOT)))  &kp LC(LA(LS(SLASH)))
+&trans             &trans             &trans             &trans             &trans             &trans    &trans  &trans                                 &trans                 &trans               &trans
             >;
         };
 
