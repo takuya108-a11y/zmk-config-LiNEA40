@@ -100,13 +100,13 @@
         ng_on: ng_on {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_tap>, <&kp LANGUAGE_1 &kp INTERNATIONAL_4 &to 1>;
+            bindings = <&kp INT_HENKAN &to 1>;
         };
 
         ng_off: ng_off {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_tap>, <&kp LANGUAGE_2 &kp INTERNATIONAL_5 &to 0>;
+            bindings = <&tog_off 1 &to 0 &kp INT_MUHENKAN>;
         };
 
         xn: xn {
