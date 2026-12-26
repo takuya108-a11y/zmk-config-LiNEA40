@@ -76,7 +76,7 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,
+            //スクロール方向を逆転,,
             <&zip_xy_to_scroll_mapper>;
     };
 };
@@ -384,10 +384,10 @@
 
         SCROLL {
             bindings = <
-&trans          &trans        &kp LG(UP_ARROW)    &trans         &trans                                  &trans  &kp LC(LS(TAB))  &kp LC(PAGE_UP)    &kp LC(TAB)  &kp LC(P)
-&kp LEFT_SHIFT  &kp LG(LEFT)  &kp LG(DOWN_ARROW)  &kp LG(RIGHT)  &trans                                  &trans  &kp LC(LS(F6))   &kp LC(PAGE_DOWN)  &kp LC(F6)   &trans
-&kp LC(Z)       &kp LC(X)     &kp LC(C)           &kp LC(V)      &kp LC(LS(V))                           &trans  &trans           &trans             &trans       &trans
-&trans          &trans        &trans              &trans         &trans         &trans    &kp LC(ENTER)  &trans                   &trans             &trans       &trans
+&trans          &trans        &kp LG(UP_ARROW)    &trans         &trans                                  &kp LC(F)  &kp LC(LS(TAB))  &kp LC(PAGE_UP)    &kp LC(TAB)  &kp LC(P)
+&kp LEFT_SHIFT  &kp LG(LEFT)  &kp LG(DOWN_ARROW)  &kp LG(RIGHT)  &trans                                  &trans     &kp LC(LS(F6))   &kp LC(PAGE_DOWN)  &kp LC(F6)   &trans
+&kp LC(Z)       &kp LC(X)     &kp LC(C)           &kp LC(V)      &kp LC(LS(V))                           &trans     &trans           &trans             &trans       &trans
+&trans          &trans        &trans              &trans         &trans         &trans    &kp LC(ENTER)  &trans                      &trans             &trans       &trans
             >;
         };
 
