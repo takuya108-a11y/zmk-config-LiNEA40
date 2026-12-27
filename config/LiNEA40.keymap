@@ -239,14 +239,14 @@
 
         /* 長押しで指定レイヤーへ移動、タップで英数＋Layer 0（&ng_off）へ切り替え */
 
-        lt_ng_off: layer_tap_ng_off {
-            compatible = "zmk,behavior-hold-tap";
-            label = "LT_NG_OFF";
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            flavor = "balanced";
-            bindings = <&mo>, <&ng_off>;
-        };
+         lt_ng_off: layer_tap_ng_off {
+             compatible = "zmk,behavior-hold-tap";
+             label = "LT_NG_OFF";
+             #binding-cells = <2>;
+             tapping-term-ms = <150>;
+             flavor = "hold-preferred";
+             bindings = <&mo>, <&ng_off>;
+         };
 
         /* 長押しで指定レイヤーへ移動、タップでかな＋Layer 1（&ng_on）へ切り替え */
 
