@@ -244,6 +244,7 @@
              label = "LT_NG_OFF";
              #binding-cells = <2>;
              tapping-term-ms = <150>;
+             quick-tap-ms = <0>;
              flavor = "hold-preferred";
              bindings = <&mo>, <&ng_off>;
          };
